@@ -1,0 +1,23 @@
+# Ask the website repository to rebuild after each push to main.
+name: Rebuild the website
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+jobs:
+    notify:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Send a repository_dispatch event to the website
+              env:
+                  GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+              run: |
+                  # Skip with a notice instead of failing, so a missing token is visible but harmless.
+                  if [ -z "$GH_TOKEN" ]; then
+                      echo "::notice::SITE_DISPATCH_TOKEN is not set, so the website does not rebuild."
+                      exit 0
+                  fi
+                  gh api repos/ShimizuAzusa1o1s/ShimizuAzusa1o1s.github.io/dispatches \
+                      -f event_type=cses-updated

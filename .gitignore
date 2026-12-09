@@ -1,0 +1,8 @@
+# Local Python virtual environment
+cses/
+__pycache__/
+*.pyc
+# Compiled solutions
+*.out
+a.out
+.DS_Store
